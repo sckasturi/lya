@@ -7,12 +7,15 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
 
-# Hashed build assets are immutable — cache them for a year.
+# Always revalidate build assets. During a deploy, Pages can briefly answer a
+# new asset URL with index.html (200); a long-lived cache would keep that copy
+# and break the site for that visitor. Unchanged files still return a quick 304.
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: public, max-age=0, must-revalidate
 
 # Stable-named files (rename the file if you ever replace it).
 /assets/hero/*
+  ! Cache-Control
   Cache-Control: public, max-age=31536000, immutable
 
 /favicon.svg
