@@ -7,6 +7,7 @@ const Testimonial = lazy(() => import("../../components/home-three/testimonial")
 const OurOfferings = lazy(() => import("../../components/home-three/our-offerings"));
 const Faq = lazy(() => import("../../components/home-three/faq"));
 const About = lazy(() => import("../../components/home-three/about"));
+const Instagram = lazy(() => import("../../components/home-three/instagram"));
 
 function HomeThree() {
 	return (
@@ -19,6 +20,7 @@ function HomeThree() {
 				<OurOfferings />
 				<Faq />
 				<About />
+				<Instagram />
 			</Suspense>
 		</div>
 	);
