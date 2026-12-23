@@ -94,8 +94,8 @@ function Testimonial() {
 	};
 
 	const scrollToSection = () => {
-		trackCtaClick(CTA.START_JOURNEY, CTA_SECTION.TESTIMONIALS);
-		const target = document.getElementById("contact-us");
+		trackCtaClick(CTA.JOIN_COHORTS, CTA_SECTION.TESTIMONIALS);
+		const target = document.getElementById("group-coaching");
 		if (target) {
 			target.scrollIntoView({ behavior: "smooth" });
 		}
@@ -185,7 +185,7 @@ function Testimonial() {
 
 				<div className="lya-cta-row lya-testimonial-cta-row">
 					<button type="button" className="lya-testimonial-journey-btn" onClick={scrollToSection}>
-						Start your journey
+						Join our cohorts
 					</button>
 					<button
 						type="button"

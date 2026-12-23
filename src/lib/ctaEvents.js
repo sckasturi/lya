@@ -3,6 +3,7 @@ import { getCtaColorExperimentParams } from "./ctaColorExperiment";
 /** CTA identifiers for GA4 custom event `cta_click`. */
 export const CTA = {
 	START_JOURNEY: "start_your_journey",
+	JOIN_COHORTS: "join_our_cohorts",
 	UN_OVERWHELM_GUIDE: "un_overwhelm_guide",
 };
 

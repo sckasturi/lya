@@ -16,6 +16,22 @@ function RouteFallback() {
 	return null;
 }
 
+// Saved but not published: opens on the dev server only. To launch it, turn this
+// into a normal route, link to it, and add it to public/sitemap.xml.
+const GroupCoaching = import.meta.env.DEV ? lazy(() => import("../page/GroupCoaching.jsx")) : null;
+const unpublishedRoutes = GroupCoaching
+	? [
+			{
+				path: "/group-coaching",
+				element: (
+					<Suspense fallback={<RouteFallback />}>
+						<GroupCoaching />
+					</Suspense>
+				),
+			},
+		]
+	: [];
+
 export const router = createBrowserRouter([
 	{
 		path: "/handout",
@@ -82,6 +98,7 @@ export const router = createBrowserRouter([
 							</Suspense>
 						),
 					},
+					...unpublishedRoutes,
 					{
 						path: "*",
 						element: (

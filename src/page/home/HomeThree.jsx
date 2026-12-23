@@ -7,12 +7,14 @@ const Testimonial = lazy(() => import("../../components/home-three/testimonial")
 const OurOfferings = lazy(() => import("../../components/home-three/our-offerings"));
 const Faq = lazy(() => import("../../components/home-three/faq"));
 const About = lazy(() => import("../../components/home-three/about"));
+const CohortSection = lazy(() => import("../../components/cohort/CohortSection"));
 
 function HomeThree() {
 	return (
 		<div className="aximo-all-section cream-bg">
 			<Hero />
 			<Suspense fallback={null}>
+				<CohortSection />
 				<Contact />
 				<Pricing />
 				<Testimonial />

@@ -1,3 +1,4 @@
+/* eslint-disable react/prop-types */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { FadeInStaggerTwo, FadeInStaggerTwoChildren } from "../../animation/FadeInStaggerTwo";
 
@@ -67,12 +68,13 @@ function OfferingAccordionItem({ id, title, body, isOpen, onToggle }) {
 	);
 }
 
-function Accordion() {
+function Accordion({ onOpen }) {
 	const [openIds, setOpenIds] = useState(() =>
 		new Set(OFFERING_ITEMS.filter((item) => item.initialOpen).map((item) => item.id)),
 	);
 
 	const toggleItem = (id) => {
+		if (!openIds.has(id)) onOpen?.(id);
 		setOpenIds((current) => {
 			const next = new Set(current);
 			if (next.has(id)) {
