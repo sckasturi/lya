@@ -7,12 +7,12 @@ function HeaderButton() {
 	const journeyGlow = useFaqJourneyGlow();
 	const navigate = useNavigate();
 	const scrollToSection = () => {
-		trackCtaClick(CTA.START_JOURNEY, CTA_SECTION.HEADER);
-		const target = document.getElementById("contact-us");
+		trackCtaClick(CTA.JOIN_COHORTS, CTA_SECTION.HEADER);
+		const target = document.getElementById("group-coaching");
 		if (target) {
 			target.scrollIntoView({ behavior: "smooth" }); // Smooth scroll animation
 		} else {
-			navigate("/#contact-us"); // Off the home page (e.g. /resources)
+			navigate("/#group-coaching"); // Off the home page (e.g. /resources)
 		}
 	};
 
@@ -25,7 +25,7 @@ function HeaderButton() {
 					className="lya-header-journey-btn-mobile"
 					onClick={scrollToSection}
 				>
-					Start your journey
+					Join our cohorts
 				</button>
 				<button
 					type="button"
@@ -42,7 +42,7 @@ function HeaderButton() {
 						className={`aximo-default-btn pill aximo-header-btn lya-header-journey-btn${journeyGlow ? " lya-journey-glow" : ""}`}
 						onClick={scrollToSection}
 					>
-						Start your journey
+						Join our cohorts
 					</button>
 					<button
 						type="button"

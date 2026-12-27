@@ -9,6 +9,7 @@ const HomeThree = lazy(() => import("../page/home/HomeThree.jsx"));
 const PrivacyPolicy = lazy(() => import("../page/PrivacyPolicy.jsx"));
 const Resources = lazy(() => import("../page/Resources.jsx"));
 const CurriculumVitae = lazy(() => import("../page/CurriculumVitae.jsx"));
+const GroupCoaching = lazy(() => import("../page/GroupCoaching.jsx"));
 const Talk = lazy(() => import("../page/Talk.jsx"));
 const ErrorPage = lazy(() => import("../error-page"));
 
@@ -79,6 +80,14 @@ export const router = createBrowserRouter([
 						element: (
 							<Suspense fallback={<RouteFallback />}>
 								<PrivacyPolicy />
+							</Suspense>
+						),
+					},
+					{
+						path: "/group-coaching",
+						element: (
+							<Suspense fallback={<RouteFallback />}>
+								<GroupCoaching />
 							</Suspense>
 						),
 					},
