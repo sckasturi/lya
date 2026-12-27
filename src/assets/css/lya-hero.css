@@ -120,3 +120,64 @@
 		transform: scale(1.12) translateX(5%);
 	}
 }
+
+/* Large screens: scale the whole 1920px composition together, instead of
+   leaving 1320px-wide text beside an ever-growing photo.
+   --hero-px is "one design pixel": it grows with the viewport but is limited
+   by height too, so the hero still fits on ultrawide monitors. */
+@media (min-width: 1921px) {
+	.lya-hero {
+		--hero-px: max(1px, min(100vw / 1920, 100svh / 1043));
+	}
+
+	/* 1320 / 1920; the header follows so the logo lines up with the headline */
+	.lya-hero > .container,
+	body:has(.lya-hero) .site-header.aximo-header3 > .container {
+		max-width: 68.75vw;
+	}
+
+	.lya-hero .lya-hero-row,
+	.lya-hero .aximo-hero-thumb3 {
+		min-height: calc(952 * var(--hero-px));
+	}
+
+	.lya-hero .aximo-hero-thumb3 {
+		border-bottom-left-radius: calc(424 * var(--hero-px));
+	}
+
+	/* Out of flow, so the photo's own aspect ratio can't stretch the hero */
+	.lya-hero .aximo-hero-thumb3 img {
+		position: absolute;
+		inset: 0;
+	}
+
+	.lya-hero .aximo-hero-content3 h1 {
+		font-size: calc(124 * var(--hero-px));
+	}
+
+	.lya-hero .aximo-hero-content3 h2 {
+		font-size: calc(70 * var(--hero-px));
+		line-height: 1.07;
+		margin-bottom: calc(12 * var(--hero-px));
+	}
+
+	.lya-hero .aximo-hero-content3 h3 {
+		font-size: calc(30 * var(--hero-px));
+		max-width: calc(480 * var(--hero-px));
+	}
+
+	.lya-hero .aximo-hero-subscription.lya-cta-row {
+		margin-top: calc(38 * var(--hero-px));
+		gap: calc(12 * var(--hero-px));
+	}
+
+	.lya-hero .aximo-hero-subscription.lya-cta-row .lya-hero-journey-btn,
+	.lya-hero .aximo-hero-subscription.lya-cta-row button.lya-hero-freebie-btn {
+		height: calc(70 * var(--hero-px));
+		min-height: 0;
+		max-height: none;
+		padding: 0 calc(24 * var(--hero-px));
+		border-radius: calc(50 * var(--hero-px));
+		font-size: calc(21 * var(--hero-px));
+	}
+}
