@@ -217,7 +217,139 @@
 	line-height: 1.55;
 }
 
+.lya-cohort-coach p + p {
+	margin-top: -12px;
+}
+
+.lya-cohort-actions {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px 32px;
+	align-items: center;
+}
+
+.lya-cohort-text-link {
+	color: inherit;
+	font-size: 18px;
+	font-weight: 600;
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+.lya-cohort-curriculum {
+	display: grid;
+	grid-template-columns: 1fr 1.15fr;
+	gap: 72px;
+	align-items: start;
+}
+
+.lya-cohort-curriculum p {
+	margin-top: 20px;
+	font-size: 20px;
+	line-height: 1.5;
+}
+
+.lya-cohort-curriculum .lya-cohort-disclaimer {
+	font-size: 16px;
+	font-style: italic;
+}
+
+.lya-cohort-curriculum ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.lya-cohort-curriculum li {
+	display: grid;
+	grid-template-columns: 130px 1fr;
+	gap: 4px 20px;
+	align-items: baseline;
+	padding: 20px 0;
+	border-top: 2px solid var(--navy);
+}
+
+.lya-cohort-curriculum li:last-child {
+	border-bottom: 2px solid var(--navy);
+}
+
+.lya-cohort-curriculum li span {
+	font-size: 18px;
+}
+
+.lya-cohort-curriculum li strong {
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+/* Echoes the testimonial band on the home page */
+.lya-cohort-join {
+	text-align: center;
+}
+
+.lya-cohort-join h2 {
+	color: var(--cream);
+}
+
+.lya-cohort-join ul {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	max-width: 960px;
+	margin: 40px auto 32px;
+	padding: 36px 0;
+	background-color: var(--cream);
+	border: 2px solid var(--navy);
+	border-radius: 20px;
+	color: var(--navy);
+	list-style: none;
+}
+
+.lya-cohort-join li {
+	display: grid;
+	justify-items: center;
+	align-content: start;
+	gap: 6px;
+	padding: 0 24px;
+}
+
+.lya-cohort-join li + li {
+	border-left: 1px solid rgba(24, 45, 56, 0.18);
+}
+
+.lya-cohort-join li img {
+	margin-bottom: 8px;
+}
+
+.lya-cohort-join li strong {
+	font-size: 24px;
+	font-weight: 600;
+	line-height: 1.3;
+}
+
+.lya-cohort-join li span {
+	font-size: 18px;
+	line-height: 1.4;
+}
+
+.lya-cohort-join p {
+	color: var(--white);
+	font-size: 22px;
+	font-weight: 600;
+}
+
+.lya-cohort-join a {
+	color: var(--white);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
 /* Offer switcher */
+/* Keeps the switch clear of the fixed header when linked to directly */
+#lya-scheduler {
+	scroll-margin-top: 110px;
+}
+
 .lya-offer-switch {
 	display: grid;
 	grid-template-columns: 1fr 1fr;
@@ -278,6 +410,7 @@
 	}
 
 	.lya-cohort-split,
+	.lya-cohort-curriculum,
 	.lya-cohort-fit {
 		grid-template-columns: 1fr;
 		gap: 40px;
@@ -337,6 +470,37 @@
 	.lya-cohort-facts--row > div + div {
 		border-left: 0;
 		border-top: 1px solid rgba(24, 45, 56, 0.18);
+	}
+
+	.lya-cohort-curriculum li {
+		grid-template-columns: 1fr;
+	}
+
+	.lya-cohort-join ul {
+		grid-template-columns: 1fr;
+		padding: 8px 24px;
+	}
+
+	.lya-cohort-join li {
+		grid-template-columns: 32px 1fr;
+		gap: 2px 16px;
+		justify-items: start;
+		padding: 20px 0;
+		text-align: left;
+	}
+
+	.lya-cohort-join li + li {
+		border-top: 1px solid rgba(24, 45, 56, 0.18);
+		border-left: 0;
+	}
+
+	.lya-cohort-join li img {
+		grid-row: span 2;
+		margin: 2px 0 0;
+	}
+
+	.lya-cohort-join li strong {
+		font-size: 22px;
 	}
 
 	.lya-cohort-card--plain {

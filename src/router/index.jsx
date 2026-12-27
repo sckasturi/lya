@@ -9,28 +9,13 @@ const HomeThree = lazy(() => import("../page/home/HomeThree.jsx"));
 const PrivacyPolicy = lazy(() => import("../page/PrivacyPolicy.jsx"));
 const Resources = lazy(() => import("../page/Resources.jsx"));
 const CurriculumVitae = lazy(() => import("../page/CurriculumVitae.jsx"));
+const GroupCoaching = lazy(() => import("../page/GroupCoaching.jsx"));
 const Talk = lazy(() => import("../page/Talk.jsx"));
 const ErrorPage = lazy(() => import("../error-page"));
 
 function RouteFallback() {
 	return null;
 }
-
-// Saved but not published: opens on the dev server only. To launch it, turn this
-// into a normal route, link to it, and add it to public/sitemap.xml.
-const GroupCoaching = import.meta.env.DEV ? lazy(() => import("../page/GroupCoaching.jsx")) : null;
-const unpublishedRoutes = GroupCoaching
-	? [
-			{
-				path: "/group-coaching",
-				element: (
-					<Suspense fallback={<RouteFallback />}>
-						<GroupCoaching />
-					</Suspense>
-				),
-			},
-		]
-	: [];
 
 export const router = createBrowserRouter([
 	{
@@ -98,7 +83,14 @@ export const router = createBrowserRouter([
 							</Suspense>
 						),
 					},
-					...unpublishedRoutes,
+					{
+						path: "/group-coaching",
+						element: (
+							<Suspense fallback={<RouteFallback />}>
+								<GroupCoaching />
+							</Suspense>
+						),
+					},
 					{
 						path: "*",
 						element: (

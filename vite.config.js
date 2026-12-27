@@ -91,6 +91,11 @@ export default defineConfig(({ command }) => ({
 		sourcemap: true,
 		rollupOptions: {
 			output: {
+				// The "r2-" prefix gives every file a new URL, so browsers that
+				// cached index.html in place of an asset stop using that copy.
+				entryFileNames: 'assets/r2-[name]-[hash].js',
+				chunkFileNames: 'assets/r2-[name]-[hash].js',
+				assetFileNames: 'assets/r2-[name]-[hash][extname]',
 				manualChunks(id) {
 					if (!id.includes('node_modules')) return
 					if (id.includes('framer-motion')) return 'motion'

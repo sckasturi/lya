@@ -8,7 +8,7 @@ import WISER from "../../../assets/images/lya/wiser.webp";
 import ADDA from "../../../assets/images/lya/adda.webp";
 function About() {
 	return (
-		<div className="section aximo-section-padding  navy-bg">
+		<div id="about-sudhita" className="section aximo-section-padding  navy-bg">
 			<div className="container">
 				<div className="row">
 					<div className="col-lg-4">

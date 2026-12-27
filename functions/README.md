@@ -29,3 +29,11 @@ Both endpoints will POST JSON to `GOOGLE_SHEETS_WEBHOOK_URL` if configured:
   - `type`, `name`, `email`, `country`, `reason`, `message`, `timestamp`, `secret`
 
 `country` is taken from the contact form dropdown when provided; otherwise resolved from `CF-IPCountry` on Cloudflare (or client geo hint for freebie). Redeploy the Apps Script in `google-apps-script/sheets-webhook.gs` after pulling changes so the **Freebies** sheet gets a **Country** column.
+
+## Instagram feed
+
+`GET /api/instagram` (`functions/api/instagram.js`) returns the six latest posts for the homepage, cached for an hour.
+
+- `INSTAGRAM_ACCESS_TOKEN` (secret): system-user token from a Meta app using **Instagram API with Unified Login**, with the `instagram_basic` permission and access to @leverageyouradhd (a Business or Creator account). Create the login configuration with a token that never expires; the function does not renew it.
+
+If the feed is unavailable, the homepage shows only the heading and follow button.

@@ -1,5 +1,6 @@
+import { Link } from "react-router-dom";
 import { COHORT } from "./cohortData";
-import { CohortFacts, CohortInterestLink, CohortThemes } from "./CohortParts";
+import { CohortFacts, CohortInterestLink } from "./CohortParts";
 
 /** A full-width band on the home page. */
 function CohortSection() {
@@ -10,11 +11,15 @@ function CohortSection() {
 					<div>
 						<h2 id="cohort-heading">{COHORT.name}</h2>
 						<p className="lya-cohort-lead">{COHORT.tagline}.</p>
-						<CohortInterestLink section="home_cohort_section" />
+						<div className="lya-cohort-actions">
+							<CohortInterestLink section="home_cohort_section" />
+							<Link to="/group-coaching" className="lya-cohort-text-link">
+								Learn more
+							</Link>
+						</div>
 					</div>
 					<CohortFacts />
 				</div>
-				<CohortThemes />
 			</div>
 		</section>
 	);
