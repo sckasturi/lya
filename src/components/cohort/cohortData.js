@@ -6,7 +6,7 @@ export const COHORT = {
 		"https://docs.google.com/forms/d/e/1FAIpQLSdOW5gI5ARrPlKtHyiuRPJQrRN-ss-GVDxbT-i4VtgAZ2nmxg/viewform",
 	email: "hello@leverageyouradhd.com",
 	facts: [
-		{ label: "Starts", value: "Mid-February 2027" },
+		{ label: "Starts", value: "Early 2027" },
 		{ label: "Group size", value: "Up to 8 people" },
 		{ label: "Format", value: "Six 90-minute sessions" },
 		{ label: "Between sessions", value: "Support included" },
