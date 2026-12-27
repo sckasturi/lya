@@ -21,36 +21,49 @@ function copyFreebiePdf() {
 }
 
 // Link previews (iMessage, WhatsApp, etc.) read the HTML without running React,
-// so /group-coaching gets its own copy of index.html with its own preview.
-// Cloudflare Pages serves group-coaching.html at /group-coaching.
-const COHORT_PREVIEW = {
-	title: 'Thriving with ADHD | Group Coaching',
-	description:
-		'A six-week group coaching cohort for South Asian young professionals with ADHD, led by Sudhita Kasturi.',
-	url: 'https://leverageyouradhd.com/group-coaching',
-	image: 'https://leverageyouradhd.com/og-group-coaching.jpg',
-	alt: 'Thriving with ADHD: group coaching for South Asian young professionals',
-}
+// so these pages get their own copy of index.html with their own preview.
+// Cloudflare Pages serves e.g. resources.html at /resources.
+const SITE_URL = 'https://leverageyouradhd.com'
+const PAGE_PREVIEWS = [
+	{
+		page: 'group-coaching',
+		title: 'Thriving with ADHD | Group Coaching',
+		description:
+			'A six-week group coaching cohort for South Asian young professionals with ADHD, led by Sudhita Kasturi.',
+		alt: 'Thriving with ADHD: group coaching for South Asian young professionals',
+	},
+	{
+		page: 'resources',
+		title: 'ADHD Resources | Leverage Your ADHD',
+		description:
+			'Where to go for reliable information about ADHD: books, podcasts, videos and organizations, plus talks by Sudhita Kasturi.',
+		alt: 'ADHD Resources: reliable books, podcasts, videos and more',
+	},
+]
 
-function writeCohortPreviewPage(outDir) {
-	let html = readFileSync(resolve(outDir, 'index.html'), 'utf8')
-	const setMeta = (key, value) => {
-		const pattern = new RegExp(`(<meta (?:name|property)="${key}" content=")[^"]*(")`)
-		if (!pattern.test(html)) throw new Error(`[cohort-preview] Missing ${key} in index.html`)
-		html = html.replace(pattern, `$1${value}$2`)
+function writePreviewPages(outDir) {
+	const indexHtml = readFileSync(resolve(outDir, 'index.html'), 'utf8')
+	for (const { page, title, description, alt } of PAGE_PREVIEWS) {
+		const image = `${SITE_URL}/og-${page}.jpg`
+		let html = indexHtml.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
+		const meta = {
+			description,
+			'og:url': `${SITE_URL}/${page}`,
+			'og:title': title,
+			'og:description': description,
+			'og:image': image,
+			'og:image:alt': alt,
+			'twitter:title': title,
+			'twitter:description': description,
+			'twitter:image': image,
+		}
+		for (const [key, value] of Object.entries(meta)) {
+			const pattern = new RegExp(`(<meta (?:name|property)="${key}" content=")[^"]*(")`)
+			if (!pattern.test(html)) throw new Error(`[page-previews] Missing ${key} in index.html`)
+			html = html.replace(pattern, `$1${value}$2`)
+		}
+		writeFileSync(resolve(outDir, `${page}.html`), html)
 	}
-	const { title, description, url, image, alt } = COHORT_PREVIEW
-	html = html.replace(/<title>[^<]*<\/title>/, `<title>${title}</title>`)
-	setMeta('description', description)
-	setMeta('og:url', url)
-	setMeta('og:title', title)
-	setMeta('og:description', description)
-	setMeta('og:image', image)
-	setMeta('og:image:alt', alt)
-	setMeta('twitter:title', title)
-	setMeta('twitter:description', description)
-	setMeta('twitter:image', image)
-	writeFileSync(resolve(outDir, 'group-coaching.html'), html)
 }
 
 function getDevHosts() {
@@ -75,9 +88,9 @@ export default defineConfig(({ command }) => ({
 			closeBundle: copyFreebiePdf,
 		},
 		{
-			name: 'cohort-preview-page',
+			name: 'page-previews',
 			apply: 'build',
-			writeBundle: (options) => writeCohortPreviewPage(options.dir),
+			writeBundle: (options) => writePreviewPages(options.dir),
 		},
 	],
 	css: {
